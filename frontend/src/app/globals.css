@@ -1,0 +1,612 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #ffffff;
+  --background-secondary: #f9faf9;
+  --foreground: #1f2937;
+  --card: #ffffff;
+  --card-foreground: #1f2937;
+  --popover: #ffffff;
+  --popover-foreground: #1f2937;
+  --primary: #374151;
+  --primary-foreground: #ffffff;
+  --secondary: #6b7280;
+  --secondary-foreground: #ffffff;
+  --muted: #f3f4f6;
+  --muted-foreground: #6b7280;
+  --accent: #6b8f71;
+  --accent-hover: #587a5e;
+  --accent-soft: #eef3ee;
+  --accent-border: #d5e1d7;
+  --accent-foreground: #ffffff;
+  --border: #e5e7eb;
+  --input: #e5e7eb;
+  --ring: #6b8f71;
+  --success: #16a34a;
+  --success-soft: #ecfdf5;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --warning: #ca8a04;
+  --radius: 0.5rem;
+  --font-geist-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-geist-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #121519;
+  --background-secondary: #0e1114;
+  --foreground: #f3f4f6;
+  --card: #1a1e24;
+  --card-foreground: #f3f4f6;
+  --popover: #1a1e24;
+  --popover-foreground: #f3f4f6;
+  --primary: #f3f4f6;
+  --primary-foreground: #121519;
+  --secondary: #9ca3af;
+  --secondary-foreground: #121519;
+  --muted: #222730;
+  --muted-foreground: #9ca3af;
+  --accent: #7fa886;
+  --accent-hover: #90b897;
+  --accent-soft: #1a281f;
+  --accent-border: #2e4436;
+  --accent-foreground: #ffffff;
+  --border: #282e38;
+  --input: #282e38;
+  --ring: #7fa886;
+  --success: #22c55e;
+  --success-soft: #142e1d;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --warning: #eab308;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-background-secondary: var(--background-secondary);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-border: var(--accent-border);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-warning: var(--warning);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  a[href] {
+    cursor: pointer;
+  }
+
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  button:focus-visible,
+  [role="button"]:focus-visible,
+  a[href]:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex="0"]:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  [tabindex="-1"]:focus,
+  [tabindex="-1"]:focus-visible,
+  main:focus,
+  main:focus-visible,
+  body:focus,
+  body:focus-visible {
+    outline: none !important;
+  }
+}
+
+/* ==========================================================================
+   Dark Mode Utility Mappings (Strict Natural Neutral + Sage Green System)
+   ========================================================================== */
+
+.dark body {
+  background-color: #121519 !important;
+  color: #f3f4f6 !important;
+}
+
+/* Neutral Surfaces */
+.dark .bg-white {
+  background-color: #1a1e24 !important;
+}
+
+.dark .bg-white\/95 {
+  background-color: rgba(26, 30, 36, 0.95) !important;
+}
+
+.dark .bg-white\/90 {
+  background-color: rgba(26, 30, 36, 0.9) !important;
+}
+
+.dark .bg-white\/80 {
+  background-color: rgba(26, 30, 36, 0.8) !important;
+}
+
+.dark .bg-\[\#FFFFFF\],
+.dark .bg-\[\#ffffff\] {
+  background-color: #1a1e24 !important;
+}
+
+.dark .bg-\[\#F9FAF9\],
+.dark .bg-\[\#f9faf9\] {
+  background-color: #121519 !important;
+}
+
+.dark .bg-\[\#F3F4F6\],
+.dark .bg-\[\#f3f4f6\] {
+  background-color: #222730 !important;
+}
+
+/* Sage Green Soft Containers */
+.dark .bg-\[\#EEF3EE\],
+.dark .bg-\[\#eef3ee\] {
+  background-color: #1a281f !important;
+}
+
+.dark .bg-\[\#ECFDF5\],
+.dark .bg-\[\#ecfdf5\] {
+  background-color: #142e1d !important;
+}
+
+.dark .bg-\[\#FEF2F2\],
+.dark .bg-\[\#fef2f2\] {
+  background-color: #2e1818 !important;
+}
+
+.dark .bg-\[\#FEFCE8\],
+.dark .bg-\[\#fefce8\] {
+  background-color: #2d2615 !important;
+}
+
+/* Gradient Stops */
+.dark .from-\[\#EEF3EE\],
+.dark .from-\[\#eef3ee\] {
+  --tw-gradient-from: #1a281f !important;
+}
+
+.dark .via-white {
+  --tw-gradient-via: #1a1e24 !important;
+}
+
+.dark .to-\[\#F9FAF9\],
+.dark .to-\[\#f9faf9\] {
+  --tw-gradient-to: #16191f !important;
+}
+
+/* Hover & Focus States */
+.dark .hover\:bg-\[\#F9FAF9\]:hover,
+.dark .hover\:bg-\[\#f9faf9\]:hover,
+.dark .focus\:bg-\[\#F9FAF9\]:focus,
+.dark .focus\:bg-\[\#f9faf9\]:focus,
+.dark [data-highlighted].focus\:bg-\[\#F9FAF9\],
+.dark [data-highlighted].focus\:bg-\[\#f9faf9\] {
+  background-color: #222730 !important;
+}
+
+.dark .hover\:bg-\[\#F3F4F6\]:hover,
+.dark .hover\:bg-\[\#f3f4f6\]:hover,
+.dark .focus\:bg-\[\#F3F4F6\]:focus,
+.dark .focus\:bg-\[\#f3f4f6\]:focus,
+.dark [data-highlighted].focus\:bg-\[\#F3F4F6\],
+.dark [data-highlighted].focus\:bg-\[\#f3f4f6\] {
+  background-color: #282e38 !important;
+}
+
+.dark .hover\:bg-\[\#EEF3EE\]:hover,
+.dark .hover\:bg-\[\#eef3ee\]:hover,
+.dark .focus\:bg-\[\#EEF3EE\]:focus,
+.dark .focus\:bg-\[\#eef3ee\]:focus,
+.dark [data-highlighted].focus\:bg-\[\#EEF3EE\],
+.dark [data-highlighted].focus\:bg-\[\#eef3ee\] {
+  background-color: #233728 !important;
+}
+
+.dark .hover\:bg-white:hover {
+  background-color: #222730 !important;
+}
+
+.dark .hover\:bg-\[\#FEF2F2\]:hover,
+.dark .hover\:bg-\[\#fef2f2\]:hover,
+.dark .focus\:bg-\[\#FEF2F2\]:focus,
+.dark .focus\:bg-\[\#fef2f2\]:focus,
+.dark [data-highlighted].focus\:bg-\[\#FEF2F2\],
+.dark [data-highlighted].focus\:bg-\[\#fef2f2\] {
+  background-color: #381a1a !important;
+}
+
+.dark .hover\:bg-\[\#E5E7EB\]\/70:hover,
+.dark .hover\:bg-\[\#e5e7eb\]\/70:hover {
+  background-color: #282e38 !important;
+}
+
+/* Borders */
+.dark .border-\[\#E5E7EB\],
+.dark .border-\[\#e5e7eb\],
+.dark .border-gray-200 {
+  border-color: #282e38 !important;
+}
+
+.dark .border-\[\#D5E1D7\],
+.dark .border-\[\#d5e1d7\] {
+  border-color: #2e4436 !important;
+}
+
+.dark .divide-\[\#E5E7EB\] > *,
+.dark .divide-\[\#e5e7eb\] > *,
+.dark .divide-gray-200 > *,
+.dark .divide-\[\#E5E7EB\] > :not([hidden]) ~ :not([hidden]),
+.dark .divide-\[\#e5e7eb\] > :not([hidden]) ~ :not([hidden]),
+.dark :where(.divide-\[\#E5E7EB\] > :not(:last-child)),
+.dark :where(.divide-\[\#e5e7eb\] > :not(:last-child)),
+.dark :where(.divide-gray-200 > :not(:last-child)),
+.dark :where(.divide-y > :not(:last-child)) {
+  border-color: #282e38 !important;
+}
+
+.dark .hover\:border-\[\#D5E1D7\]:hover,
+.dark .hover\:border-\[\#d5e1d7\]:hover {
+  border-color: #3f5e49 !important;
+}
+
+/* Typography */
+.dark .text-\[\#1F2937\],
+.dark .text-\[\#1f2937\],
+.dark .text-gray-900 {
+  color: #f3f4f6 !important;
+}
+
+.dark .text-\[\#374151\],
+.dark .text-\[\#374151\],
+.dark .text-gray-800,
+.dark .text-gray-700 {
+  color: #e5e7eb !important;
+}
+
+.dark .text-\[\#4B5563\],
+.dark .text-\[\#4b5563\],
+.dark .text-\[\#6B7280\],
+.dark .text-\[\#6b7280\],
+.dark .text-gray-600,
+.dark .text-gray-500 {
+  color: #9ca3af !important;
+}
+
+.dark .text-\[\#3B5941\],
+.dark .text-\[\#3b5941\],
+.dark .text-\[\#4B6B50\],
+.dark .text-\[\#4b6b50\] {
+  color: #9bc1a2 !important;
+}
+
+.dark .hover\:text-\[\#1F2937\]:hover,
+.dark .hover\:text-\[\#1f2937\]:hover,
+.dark .focus\:text-\[\#1F2937\]:focus,
+.dark .focus\:text-\[\#1f2937\]:focus,
+.dark [data-highlighted].focus\:text-\[\#1F2937\],
+.dark [data-highlighted].focus\:text-\[\#1f2937\] {
+  color: #ffffff !important;
+}
+
+.dark .hover\:text-\[\#374151\]:hover,
+.dark .hover\:text-\[\#374151\]:hover,
+.dark .focus\:text-\[\#374151\]:focus,
+.dark .focus\:text-\[\#374151\]:focus,
+.dark [data-highlighted].focus\:text-\[\#374151\],
+.dark [data-highlighted].focus\:text-\[\#374151\] {
+  color: #f3f4f6 !important;
+}
+
+.dark .focus\:text-\[\#DC2626\]:focus,
+.dark .focus\:text-\[\#dc2626\]:focus,
+.dark [data-highlighted].focus\:text-\[\#DC2626\],
+.dark [data-highlighted].focus\:text-\[\#dc2626\] {
+  color: #f87171 !important;
+}
+
+/* Shadows */
+.dark .shadow-xs,
+.dark .shadow-sm,
+.dark .shadow,
+.dark .shadow-md,
+.dark .shadow-lg,
+.dark .shadow-xl {
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Form Controls & Inputs */
+.dark input:not([type="checkbox"]):not([type="radio"]),
+.dark textarea,
+.dark select {
+  background-color: #1a1e24 !important;
+  border-color: #282e38 !important;
+  color: #f3f4f6 !important;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #6b7280 !important;
+}
+
+.dark input:disabled,
+.dark textarea:disabled,
+.dark select:disabled {
+  background-color: #14171c !important;
+  color: #6b7280 !important;
+}
+
+/* Tables */
+.dark table {
+  color: #e5e7eb;
+}
+
+.dark thead {
+  border-color: #282e38 !important;
+}
+
+.dark th {
+  background-color: #16191f !important;
+  color: #9ca3af !important;
+  border-color: #282e38 !important;
+}
+
+.dark td {
+  border-color: #282e38 !important;
+}
+
+.dark tbody tr {
+  border-color: #282e38 !important;
+}
+
+.dark tr:hover td {
+  background-color: #20252d !important;
+}
+
+/* Dialog & Popovers */
+.dark [role="dialog"],
+.dark [data-radix-popper-content-wrapper] > div {
+  background-color: #1a1e24;
+  border-color: #282e38;
+  color: #f3f4f6;
+}
+
+/* Radix Dropdown & Select Menus Hover / Focus / Highlighted in Dark Mode */
+.dark [role="menuitem"]:not([data-destructive]):not(.text-\[\#DC2626\]):not([class*="text-red"]):hover,
+.dark [role="menuitem"]:not([data-destructive]):not(.text-\[\#DC2626\]):not([class*="text-red"]):focus,
+.dark [role="menuitem"][data-highlighted]:not([data-destructive]):not(.text-\[\#DC2626\]):not([class*="text-red"]),
+.dark [role="option"]:hover,
+.dark [role="option"]:focus,
+.dark [role="option"][data-highlighted] {
+  background-color: #233728 !important;
+  color: #ffffff !important;
+}
+
+.dark [role="menuitem"]:not([data-destructive]):not(.text-\[\#DC2626\]):not([class*="text-red"]):hover svg,
+.dark [role="menuitem"]:not([data-destructive]):not(.text-\[\#DC2626\]):not([class*="text-red"]):focus svg,
+.dark [role="menuitem"][data-highlighted]:not([data-destructive]):not(.text-\[\#DC2626\]):not([class*="text-red"]) svg,
+.dark [role="option"]:hover svg,
+.dark [role="option"]:focus svg,
+.dark [role="option"][data-highlighted] svg {
+  color: #a7d0ae !important;
+  stroke: #a7d0ae !important;
+}
+
+.dark [role="menuitem"]:not([data-destructive]):not(.text-\[\#DC2626\]):not([class*="text-red"]):hover span:not(.text-\[\#6B8F71\]):not([class*="text-sage"]),
+.dark [role="menuitem"]:not([data-destructive]):not(.text-\[\#DC2626\]):not([class*="text-red"]):focus span:not(.text-\[\#6B8F71\]):not([class*="text-sage"]),
+.dark [role="menuitem"][data-highlighted]:not([data-destructive]):not(.text-\[\#DC2626\]):not([class*="text-red"]) span:not(.text-\[\#6B8F71\]):not([class*="text-sage"]) {
+  color: #ffffff !important;
+}
+
+.dark [role="menuitem"]:not([data-destructive]):not(.text-\[\#DC2626\]):not([class*="text-red"]):hover .text-\[\#6B8F71\],
+.dark [role="menuitem"]:not([data-destructive]):not(.text-\[\#DC2626\]):not([class*="text-red"]):focus .text-\[\#6B8F71\],
+.dark [role="menuitem"][data-highlighted]:not([data-destructive]):not(.text-\[\#DC2626\]):not([class*="text-red"]) .text-\[\#6B8F71\] {
+  color: #a7d0ae !important;
+}
+
+/* Destructive Dropdown Items in Dark Mode */
+.dark [role="menuitem"].text-\[\#DC2626\]:hover,
+.dark [role="menuitem"].text-\[\#DC2626\]:focus,
+.dark [role="menuitem"][data-highlighted].text-\[\#DC2626\],
+.dark [role="menuitem"][data-destructive]:hover,
+.dark [role="menuitem"][data-destructive]:focus,
+.dark [role="menuitem"][data-destructive][data-highlighted] {
+  background-color: #381a1a !important;
+  color: #f87171 !important;
+}
+
+.dark [role="menuitem"].text-\[\#DC2626\]:hover svg,
+.dark [role="menuitem"].text-\[\#DC2626\]:focus svg,
+.dark [role="menuitem"][data-highlighted].text-\[\#DC2626\] svg,
+.dark [role="menuitem"][data-destructive]:hover svg,
+.dark [role="menuitem"][data-destructive]:focus svg,
+.dark [role="menuitem"][data-destructive][data-highlighted] svg {
+  color: #f87171 !important;
+  stroke: #f87171 !important;
+}
+
+/* Scrollbars in Dark Mode */
+.dark ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #121519;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #282e38;
+  border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #374151;
+}
+
+/* ==========================================================================
+   Animations & Keyframes
+   ========================================================================== */
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+.animate-accordion-down {
+  animation: accordion-down 0.2s ease-out;
+}
+
+.animate-accordion-up {
+  animation: accordion-up 0.2s ease-out;
+}
+
+/* Dialog & Modal Transitions */
+@keyframes dialog-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes dialog-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes dialog-scale-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes dialog-scale-out {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(0.96); }
+}
+
+.dialog-overlay-animate[data-state="open"] {
+  animation: dialog-fade-in 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.dialog-overlay-animate[data-state="closed"] {
+  animation: dialog-fade-out 0.15s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
+
+.dialog-content-animate {
+  transform-origin: center;
+}
+.dialog-content-animate[data-state="open"] {
+  animation: dialog-scale-in 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.dialog-content-animate[data-state="closed"] {
+  animation: dialog-scale-out 0.15s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
+
+/* Dropdown Menu Transitions */
+@keyframes dropdown-in {
+  from { opacity: 0; transform: scale(0.96) translateY(-4px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes dropdown-out {
+  from { opacity: 1; transform: scale(1) translateY(0); }
+  to { opacity: 0; transform: scale(0.96) translateY(-4px); }
+}
+
+.dropdown-content-animate[data-state="open"],
+.select-content-animate[data-state="open"] {
+  animation: dropdown-in 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transform-origin: top;
+}
+.dropdown-content-animate[data-state="closed"],
+.select-content-animate[data-state="closed"] {
+  animation: dropdown-out 0.12s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+  transform-origin: top;
+}
+
+/* Dashboard Sidebar Drawer Transitions */
+@keyframes drawer-slide-in {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes drawer-slide-out {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+
+.drawer-animate[data-state="open"] {
+  animation: drawer-slide-in 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.drawer-animate[data-state="closed"] {
+  animation: drawer-slide-out 0.2s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
+
+/* Respect Reduced Motion across all CSS transitions */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

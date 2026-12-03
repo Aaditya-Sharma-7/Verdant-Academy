@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 260" fill="none">
+  <rect width="500" height="260" fill="#F3F4F6"/>
+  <circle cx="445" cy="40" r="55" fill="#D5E1D7" opacity="0.28"/>
+  <circle cx="48" cy="224" r="65" fill="#D5E1D7" opacity="0.22"/>
+  
+      <rect x="95" y="62" width="160" height="135" rx="12" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+      <rect x="115" y="82" width="120" height="52" rx="8" fill="#EEF3EE"/>
+      <circle cx="145" cy="108" r="14" fill="#6B8F71"/>
+      <rect x="168" y="100" width="50" height="6" rx="3" fill="#374151"/>
+      <rect x="168" y="112" width="35" height="5" rx="2.5" fill="#6B7280" opacity="0.6"/>
+      <rect x="115" y="148" width="54" height="28" rx="6" fill="#F3F4F6"/>
+      <rect x="179" y="148" width="56" height="28" rx="6" fill="#6B8F71"/>
+      <rect x="275" y="78" width="135" height="105" rx="12" fill="#FFFFFF" stroke="#D5E1D7" stroke-width="1.5"/>
+      <rect x="293" y="96" width="98" height="10" rx="5" fill="#374151" opacity="0.85"/>
+      <rect x="293" y="116" width="76" height="8" rx="4" fill="#6B8F71" opacity="0.6"/>
+      <rect x="293" y="138" width="98" height="26" rx="6" fill="#EEF3EE"/>
+    
+</svg>
